@@ -19,11 +19,27 @@ function ingenMer(action: never): never {
 //   "tomma":      returnera en tom lista
 export function lanReducer(state: Lan[], action: LanAction): Lan[] {
   switch (action.typ) {
-    case "laggTill":
-    case "taBort":
-    case "andraDagar":
-    case "tomma":
-      return state; // TODO: byt ut
+    case "laggTill": {
+      if (!action.pryl.ledig) {
+        return state;
+      }
+      if (state.some((li) => li.pryl.id === action.pryl.id)) {
+        return state;
+      }
+      return [...state, { pryl: action.pryl, dagar: MIN_DAGAR }]
+    }
+    case "taBort": {
+      return state.filter((li) => li.pryl.id !== action.id)
+    }
+    case "andraDagar": {
+      const dagar: number = Math.min(MAX_DAGAR, Math.max(MIN_DAGAR, action.dagar));
+      return state.map((li) => 
+        li.pryl.id === action.id ? {...li, dagar} : li,
+      )
+    }
+    case "tomma": {
+      return [];
+    }
     default:
       return ingenMer(action);
   }
@@ -32,5 +48,5 @@ export function lanReducer(state: Lan[], action: LanAction): Lan[] {
 // UPPGIFT: summan av pris per dag gånger dagar för alla lån (tips: reduce, startvärde 0).
 export function totalSumma(lan: Lan[]): number {
   void lan;
-  return 0;
+  return lan.reduce((summa, l) => summa + l.pryl.prisPerDag * l.dagar, 0);
 }
