@@ -21,8 +21,6 @@ type LanelistaProps = {
 };
 
 export default function Lanelista({ lan, dispatch }: LanelistaProps) {
-  void lan;
-  void dispatch;
   if(lan.length === 0) {
     return <Card rubrik="Mina lån"><p>Du har inte lånat något än.</p></Card>;
   }
