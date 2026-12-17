@@ -34,7 +34,7 @@ export function lanReducer(state: Lan[], action: LanAction): Lan[] {
     case "andraDagar": {
       const dagar: number = Math.min(MAX_DAGAR, Math.max(MIN_DAGAR, action.dagar));
       return state.map((li) => 
-        li.pryl.id === action.id ? {...li, dagar} : li,
+        li.pryl.id === action.id ? {...li, dagar} : li
       )
     }
     case "tomma": {
@@ -47,6 +47,5 @@ export function lanReducer(state: Lan[], action: LanAction): Lan[] {
 
 // UPPGIFT: summan av pris per dag gånger dagar för alla lån (tips: reduce, startvärde 0).
 export function totalSumma(lan: Lan[]): number {
-  void lan;
   return lan.reduce((summa, l) => summa + l.pryl.prisPerDag * l.dagar, 0);
 }
